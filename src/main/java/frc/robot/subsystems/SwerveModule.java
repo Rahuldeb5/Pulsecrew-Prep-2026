@@ -1,29 +1,23 @@
 package frc.robot.subsystems;
 
 import com.ctre.phoenix6.controls.VelocityVoltage;
+import com.ctre.phoenix6.controls.PositionVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
-import com.revrobotics.PersistMode;
-import com.revrobotics.ResetMode;
-import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.SparkMax;
 
-import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Configs;
-import frc.robot.Constants.Swerve.Turn;
+import frc.robot.Constants.Ports;
 
 public class SwerveModule extends SubsystemBase {
-
-    private TalonFX turnMotor;
     private TalonFX driveMotor;
-
-    private PIDController turnController;
+    private TalonFX turnMotor;
 
     private Rotation2d angleOffset;
-
+    
     public SwerveModule(int driveId, int turnId, Rotation2d angleOffset) {
         turnMotor = new TalonFX(turnId, "*");
         driveMotor = new TalonFX(driveId, "*");
@@ -55,10 +49,13 @@ public class SwerveModule extends SubsystemBase {
     }
 
     public void setDesiredState(SwerveModuleState desiredState) {
-        desiredState.optimize(desiredState.angle);
-        desiredState.cosineScale(desiredState.angle);
+        desiredState.optimize(Rotation2d.fromRotations(getAngle()));
+        desiredState.cosineScale(Rotation2d.fromRotations(getAngle()));
 
         driveMotor.setControl(new VelocityVoltage(desiredState.speedMetersPerSecond).withEnableFOC(true));
-        turnMotor.set(turnController.calculate(getAngle(), desiredState.angle.getRotations()));
+        turnMotor.setControl(new PositionVoltage(desiredState.angle.getRotations()).withEnableFOC(true));
+        SmartDashboard.putNumber("Swerve/desired state vel", desiredState.speedMetersPerSecond);
     }
+
+
 }

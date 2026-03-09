@@ -7,6 +7,14 @@ public class ShooterStop extends Command {
     private Shooter shooter;
     
     public ShooterStop() {
-        
+        shooter = Shooter.getInstance();
+
+
+        addRequirements(shooter);
+    }
+
+    @Override
+    public void execute() {
+        shooter.setRPM(0);
     }
 }

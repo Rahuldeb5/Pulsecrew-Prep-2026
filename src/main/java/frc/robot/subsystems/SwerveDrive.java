@@ -7,6 +7,7 @@ import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Constants;
 import frc.robot.Constants.Swerve;
 
 public class SwerveDrive extends SubsystemBase {
@@ -18,10 +19,10 @@ public class SwerveDrive extends SubsystemBase {
 
     static {
         instance = new SwerveDrive(
-            new SwerveModule(0, 0, Rotation2d.fromRotations(0)), // FL
-            new SwerveModule(0, 0, Rotation2d.fromRotations(0)), // FR
-            new SwerveModule(0, 0, Rotation2d.fromRotations(0)), // BL
-            new SwerveModule(0, 0, Rotation2d.fromRotations(0)) // BR
+            new SwerveModule(Constants.Swerve.Drive.FRONT_LEFT, Constants.Swerve.Turn.FRONT_LEFT, Rotation2d.fromRotations(Constants.Swerve.FL_OFFSET)), // FL
+            new SwerveModule(Constants.Swerve.Drive.FRONT_RIGHT, Constants.Swerve.Drive.FRONT_RIGHT, Rotation2d.fromRotations(Constants.Swerve.FR_OFFSET)), // FR
+            new SwerveModule(Constants.Swerve.Drive.BACK_LEFT, Constants.Swerve.Turn.BACK_LEFT, Rotation2d.fromRotations(Constants.Swerve.BL_OFFSET)), // BL
+            new SwerveModule(Constants.Swerve.Drive.BACK_RIGHT, Constants.Swerve.Turn.BACK_RIGHT, Rotation2d.fromRotations(Constants.Swerve.BR_OFFSET)) // BR
         );
     }
     
@@ -37,7 +38,7 @@ public class SwerveDrive extends SubsystemBase {
                 new Translation2d(-Swerve.WIDTH / 2, Swerve.LENGTH / 2),
                 new Translation2d(Swerve.WIDTH / 2, Swerve.LENGTH / 2),
                 new Translation2d(-Swerve.WIDTH / 2, -Swerve.LENGTH / 2),
-                new Translation2d(Swerve.WIDTH / 2, Swerve.LENGTH / 2)
+                new Translation2d(Swerve.WIDTH / 2, -Swerve.LENGTH / 2)
             }
         );
     }

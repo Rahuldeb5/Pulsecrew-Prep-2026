@@ -13,7 +13,6 @@ public class SwerveDriveAuto extends Command {
 
         addRequirements(swerve);
     }
-
     @Override
     public void execute() {
         swerve.drive(new Translation2d(0, 0), Rotation2d.fromRotations(0));
